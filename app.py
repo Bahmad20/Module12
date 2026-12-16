@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from datetime import datetime #for today's date
-from greeting import get_greeting #your own module
+def get_greeting(name):
+    return f"Hello, {name}!"
 
 app = Flask(__name__)
 # Set a secret key for session management (REQUIRED for using sessions)
