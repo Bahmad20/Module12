@@ -9,6 +9,7 @@ def main():
     #The result is a new file named 'names.txt' which can be viewed in the Explorer pane.
 
     #enter syntax here
+    write_names(names_list)
 ##
 # Define a function named write_names
 # @param names
@@ -17,7 +18,11 @@ def main():
 # The parameter 'names' is a list.  Iterate 'names' and parse each name as firstName and 
 # lastName and write the following to the file object: 
 # f"first name is {firstName} and last name is {lastName}!\n"
-
+def write_names(names):
+    with open("names.txt", "w") as file:
+        for name in names:
+            firstName, lastName = name.split()
+            file.write(f"first name is {firstName} and last name is {lastName}!\n")
 #enter syntax here
 
 
