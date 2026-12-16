@@ -1,4 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session
+from datetime import datetime #for today's date
+from greeting import get_greeting #your own module
 
 app = Flask(__name__)
 # Set a secret key for session management (REQUIRED for using sessions)
@@ -73,6 +75,13 @@ def calculator():
                            result=result, 
                            error=error, 
                            history=session.get('history', []))
+
+@app.route("/greeting/<name>")
+def greeting(name):
+    message = get_greeting(name)
+    current_date = datetime.now().strftime("%Y-%m-%d")
+    return render_template("greeting.html", message=message, current_date=current_date)
+
 
 if __name__ == '__main__':
     # Run the application in debug mode for development
